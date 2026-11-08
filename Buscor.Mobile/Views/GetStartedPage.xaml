@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Buscor.Mobile.Views.GetStartedPage"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="White">
+
+    <ContentPage.Resources>
+        <Color x:Key="BuscorYellow">#E0B40C</Color>
+        <Color x:Key="ActionBlue">#347FF0</Color>
+        <Color x:Key="BodyText">#161616</Color>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- Brand and bus image -->
+            <Grid
+                BackgroundColor="{StaticResource BuscorYellow}"
+                RowDefinitions="Auto,Auto"
+                Padding="24,48,24,16"
+                RowSpacing="28">
+
+                <VerticalStackLayout Spacing="6">
+                    <Label
+                        Text="buscor"
+                        FontSize="32"
+                        TextColor="{StaticResource BodyText}"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        Text="BUS TRACKING"
+                        FontSize="14"
+                        TextColor="{StaticResource BodyText}"
+                        HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+
+                <Image
+                    Grid.Row="1"
+                    Source="buscor_bus.png"
+                    HeightRequest="240"
+                    Aspect="AspectFit"
+                    SemanticProperties.Description="Yellow Buscor passenger bus" />
+            </Grid>
+
+            <!-- Introduction and navigation -->
+            <VerticalStackLayout
+                Padding="32,32,32,24"
+                Spacing="24"
+                MaximumWidthRequest="480"
+                HorizontalOptions="Fill">
+
+                <Label
+                    Text="Your Bus.&#10;Your Journey"
+                    FontSize="24"
+                    TextColor="{StaticResource BodyText}"
+                    HorizontalTextAlignment="Center"
+                    SemanticProperties.HeadingLevel="Level1" />
+
+                <Label
+                    Text="Track your bus in real time,&#10;check schedules and travel smarter"
+                    FontSize="15"
+                    TextColor="{StaticResource BodyText}"
+                    HorizontalTextAlignment="Center" />
+
+                <Button
+                    x:Name="GetStartedButton"
+                    Clicked="OnSignInClicked"
+                    Text="Get Started"
+                    BackgroundColor="{StaticResource ActionBlue}"
+                    TextColor="White"
+                    FontSize="16"
+                    CornerRadius="0"
+                    MinimumHeightRequest="52"
+                    Margin="0,12,0,0" />
+
+                <HorizontalStackLayout
+                    HorizontalOptions="Center"
+                    Spacing="4">   
+
+                    <Label
+                        Text="Already have login details?"
+                        FontSize="14"
+                        TextColor="{StaticResource BodyText}"
+                        VerticalOptions="Center" />
+
+                    <Button
+                        x:Name="SignInButton"
+                        Clicked="OnSignInClicked"
+                        Text="Sign In"
+                        BackgroundColor="Transparent"
+                        TextColor="#185ABC"
+                        FontSize="14"
+                        Padding="8,0"
+                        MinimumHeightRequest="48" />
+
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Buscor.Mobile.Views.SignInPage"
+    Title="Sign In"
+    BackgroundColor="White"
+    Shell.NavBarIsVisible="True">
+
+    <ContentPage.Resources>
+        <Color x:Key="BrandYellow">#E0B40C</Color>
+        <Color x:Key="ActionBlue">#347FF0</Color>
+        <Color x:Key="BodyText">#161616</Color>
+
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="TextColor"
+                    Value="{StaticResource BodyText}" />
+        </Style>
+
+        <Style x:Key="InputField" TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="TextColor"
+                    Value="{StaticResource BodyText}" />
+            <Setter Property="PlaceholderColor" Value="#666666" />
+            <Setter Property="MinimumHeightRequest" Value="50" />
+            <Setter Property="FontSize" Value="16" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid RowDefinitions="260,Auto">
+
+            <!-- Yellow welcome area -->
+            <VerticalStackLayout
+                Grid.Row="0"
+                BackgroundColor="{StaticResource BrandYellow}"
+                Padding="24,40,24,60"
+                Spacing="20">
+
+                <Label
+                    Text="buscor"
+                    FontSize="32"
+                    TextColor="{StaticResource BodyText}"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="Welcome Back!"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource BodyText}"
+                    HorizontalTextAlignment="Center"
+                    SemanticProperties.HeadingLevel="Level1" />
+
+                <Label
+                    Text="Sign in to manage your journey"
+                    FontSize="16"
+                    TextColor="{StaticResource BodyText}"
+                    HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Grid.Row="1"
+                Margin="24,-32,24,0"
+                MaximumWidthRequest="440"
+                HorizontalOptions="Fill"
+                Spacing="24">
+
+                <!-- Form overlaps the welcome area -->
+                <Border
+                    BackgroundColor="#F3F4F6"
+                    Stroke="#D1D5DB"
+                    StrokeThickness="2"
+                    Padding="24">
+
+                    <VerticalStackLayout Spacing="20">
+
+                        <Label
+                            Text="Sign In"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource BodyText}"
+                            SemanticProperties.HeadingLevel="Level2" />
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label
+                                Text="Email Address"
+                                Style="{StaticResource FieldLabel}" />
+
+                            <Entry
+                                x:Name="EmailEntry"
+                                Placeholder="Enter your email"
+                                Keyboard="Email"
+                                IsTextPredictionEnabled="False"
+                                ReturnType="Next"
+                                Style="{StaticResource InputField}"
+                                SemanticProperties.Description="Email address" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="8">
+                            <Label
+                                Text="Password"
+                                Style="{StaticResource FieldLabel}" />
+
+                            <Entry
+                                x:Name="PasswordEntry"
+                                Placeholder="Enter your password"
+                                IsPassword="True"
+                                IsTextPredictionEnabled="False"
+                                ReturnType="Done"
+                                Style="{StaticResource InputField}"
+                                SemanticProperties.Description="Password" />
+                        </VerticalStackLayout>
+
+                        <Button
+                            Text="Forgot Password?"
+                            BackgroundColor="Transparent"
+                            TextColor="#185ABC"
+                            HorizontalOptions="End"
+                            MinimumHeightRequest="48"
+                            Padding="8,0"
+                            IsEnabled="False" />
+
+                        <Button
+                            Text="Sign In"
+                            BackgroundColor="{StaticResource ActionBlue}"
+                            TextColor="White"
+                            FontSize="16"
+                            MinimumHeightRequest="52"
+                            CornerRadius="0"
+                            IsEnabled="False" />
+
+                        <Label
+                            Text="Sign-in and password recovery will be available once the account service is connected."
+                            FontSize="12"
+                            TextColor="#555555"
+                            HorizontalTextAlignment="Center" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label
+                    Text="Need access? Contact your administrator."
+                    FontSize="14"
+                    TextColor="#555555"
+                    HorizontalTextAlignment="Center"
+                    Margin="0,0,0,24" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

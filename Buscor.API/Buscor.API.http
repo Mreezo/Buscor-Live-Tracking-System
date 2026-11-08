@@ -1,0 +1,6 @@
+@Buscor.API_HostAddress = http://localhost:5067
+
+GET {{Buscor.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

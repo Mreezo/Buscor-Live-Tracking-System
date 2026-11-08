@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Buscor.API/Buscor.API.csproj" Id="493fef94-7544-4267-9f4e-017acd4088f5" />
+  <Project Path="Buscor.Application/Buscor.Application.csproj" Id="07c40276-541c-4048-a585-b0de375a50a2" />
+  <Project Path="Buscor.Domain/Buscor.Domain.csproj" Id="f6b52849-1d97-4e4a-b8e3-2c3c2a3118c5" />
+  <Project Path="Buscor.Mobile/Buscor.Mobile.csproj" />
+</Solution>
