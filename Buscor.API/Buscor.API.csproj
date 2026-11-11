@@ -14,4 +14,9 @@
     <Folder Include="Controllers\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Buscor.Application\Buscor.Application.csproj" />
+    <ProjectReference Include="..\Buscor.Infrastructure\Buscor.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>
