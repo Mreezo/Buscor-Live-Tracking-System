@@ -1,5 +1,11 @@
+using Buscor.Application.Features.Trips.Commands;
+using Buscor.Infrastructure.DependencyInjection;
+
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.AddScoped<StartTripService>();
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -7,6 +13,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
