@@ -10,8 +10,4 @@
     <ProjectReference Include="..\Buscor.Domain\Buscor.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Features\Trips\Queries\" />
-  </ItemGroup>
-
 </Project>
