@@ -128,7 +128,8 @@
                             FontSize="16"
                             MinimumHeightRequest="52"
                             CornerRadius="0"
-                            IsEnabled="False" />
+                            IsEnabled="False" 
+                            Clicked="OnSignInClicked"/>
 
                         <Label
                             Text="Sign-in and password recovery will be available once the account service is connected."
