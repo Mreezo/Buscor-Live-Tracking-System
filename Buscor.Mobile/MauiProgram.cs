@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.DependencyInjection;
 using Buscor.Mobile.Services;
 using Buscor.Mobile.Views;
+
 
 namespace Buscor.Mobile
 {
@@ -8,6 +10,7 @@ namespace Buscor.Mobile
     {
         public static MauiApp CreateMauiApp()
         {
+            
             var builder = MauiApp.CreateBuilder();
             builder
 
@@ -18,9 +21,15 @@ namespace Buscor.Mobile
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+
             builder.Services.AddSingleton<AuthenticationService>();
             builder.Services.AddTransient<SignInPage>();
 
+            builder.Services.AddHttpClient<TripApiService>(client =>
+            {
+                client.BaseAddress =
+                    new Uri("https://localhost:7293/");
+            });
 #if DEBUG     
             builder.Logging.AddDebug();
 #endif
