@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using Buscor.Mobile.Services;
+using Buscor.Mobile.Views;
 
 namespace Buscor.Mobile
 {
@@ -8,6 +10,7 @@ namespace Buscor.Mobile
         {
             var builder = MauiApp.CreateBuilder();
             builder
+
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
                 {
@@ -15,8 +18,11 @@ namespace Buscor.Mobile
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-#if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Services.AddSingleton<AuthenticationService>();
+            builder.Services.AddTransient<SignInPage>();
+
+#if DEBUG     
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();
