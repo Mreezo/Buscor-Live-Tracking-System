@@ -35,5 +35,25 @@ public class DriverConfiguration
 
         builder.Property(driver => driver.IsActive)
             .IsRequired();
+
+
+        builder.Property(driver => driver.EntraObjectId)
+            .HasColumnType("uniqueidentifier")
+            .IsRequired(false);
+
+        builder.Property(driver => driver.EntraTenantId)
+            .HasColumnType("uniqueidentifier")
+            .IsRequired(false);
+
+        builder.HasIndex(driver => new
+        {
+            driver.EntraTenantId,
+            driver.EntraObjectId
+        })
+        .IsUnique()
+        .HasFilter(
+            "[EntraTenantId] IS NOT NULL AND " +
+            "[EntraObjectId] IS NOT NULL");
+
     }
 }

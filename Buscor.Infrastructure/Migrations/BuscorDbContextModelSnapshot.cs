@@ -101,6 +101,12 @@ namespace Buscor.Infrastructure.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<Guid?>("EntraObjectId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("EntraTenantId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -123,6 +129,10 @@ namespace Buscor.Infrastructure.Migrations
 
                     b.HasIndex("EmployeeNumber")
                         .IsUnique();
+
+                    b.HasIndex("EntraTenantId", "EntraObjectId")
+                        .IsUnique()
+                        .HasFilter("[EntraTenantId] IS NOT NULL AND [EntraObjectId] IS NOT NULL");
 
                     b.ToTable("Drivers", (string)null);
                 });
