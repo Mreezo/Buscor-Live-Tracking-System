@@ -2,6 +2,7 @@ using Buscor.Application.Abstractions;
 using Buscor.Application.Features.Trips.Commands;
 using Buscor.Application.Features.Trips.Queries;
 using Buscor.Infrastructure.DependencyInjection;
+using Buscor.Application.Features.Drivers.Queries;
 using Buscor.Infrastructure.Persistence.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Identity.Web;
@@ -13,6 +14,8 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddScoped<StartTripService>();
 builder.Services.AddScoped<GetTripService>();
+builder.Services.AddScoped<GetAuthenticatedDriverService>();
+
 
 // Add services to the container.
 
