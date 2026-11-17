@@ -27,4 +27,19 @@ public class TripApiService
 
         return await _httpClient.SendAsync(request);
     }
+
+    public async Task<HttpResponseMessage> GetMyDriverProfileAsync(
+    string accessToken)
+    {
+        using var request = new HttpRequestMessage(
+            HttpMethod.Get,
+            "api/drivers/me");
+
+        request.Headers.Authorization =
+            new AuthenticationHeaderValue(
+                "Bearer",
+                accessToken);
+
+        return await _httpClient.SendAsync(request);
+    }
 }
