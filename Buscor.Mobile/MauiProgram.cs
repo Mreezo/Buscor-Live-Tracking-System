@@ -30,6 +30,12 @@ namespace Buscor.Mobile
                 client.BaseAddress =
                     new Uri("https://localhost:7293/");
             });
+
+            builder.Services.AddHttpClient<DriverApiService>(client =>
+            {
+                client.BaseAddress =
+                    new Uri("https://localhost:7293/");
+            });
 #if DEBUG     
             builder.Logging.AddDebug();
 #endif
