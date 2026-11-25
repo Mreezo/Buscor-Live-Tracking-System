@@ -137,6 +137,32 @@ namespace Buscor.Infrastructure.Migrations
                     b.ToTable("Drivers", (string)null);
                 });
 
+            modelBuilder.Entity("Buscor.Domain.Entities.DriverAssignment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("DriverId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("ScheduleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ScheduleId");
+
+                    b.HasIndex("DriverId", "ScheduleId")
+                        .IsUnique()
+                        .HasFilter("[IsActive] = 1");
+
+                    b.ToTable("DriverAssignments", (string)null);
+                });
+
             modelBuilder.Entity("Buscor.Domain.Entities.Route", b =>
                 {
                     b.Property<Guid>("Id")
@@ -284,6 +310,21 @@ namespace Buscor.Infrastructure.Migrations
                         {
                             t.HasCheckConstraint("CK_Trips_ActualEndTime", "[ActualEndTime] IS NULL OR ([ActualStartTime] IS NOT NULL AND [ActualEndTime] >= [ActualStartTime])");
                         });
+                });
+
+            modelBuilder.Entity("Buscor.Domain.Entities.DriverAssignment", b =>
+                {
+                    b.HasOne("Buscor.Domain.Entities.Driver", null)
+                        .WithMany()
+                        .HasForeignKey("DriverId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Buscor.Domain.Entities.Schedule", null)
+                        .WithMany()
+                        .HasForeignKey("ScheduleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Buscor.Domain.Entities.RouteStop", b =>
