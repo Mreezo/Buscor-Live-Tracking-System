@@ -27,6 +27,9 @@ public class BuscorDbContext : DbContext
 
     public DbSet<Trip> Trips => Set<Trip>();
 
+    public DbSet<DriverAssignment> DriverAssignments
+    => Set<DriverAssignment>();
+
     protected override void OnModelCreating(
         ModelBuilder modelBuilder)
     {
