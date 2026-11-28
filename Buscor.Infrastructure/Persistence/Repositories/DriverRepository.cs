@@ -25,4 +25,12 @@ public class DriverRepository : IDriverRepository
                 driver.EntraTenantId == entraTenantId &&
                 driver.EntraObjectId == entraObjectId);
     }
+
+    public async Task<Driver?> GetByIdAsync(Guid id)
+    {
+        return await _context.Drivers
+            .FirstOrDefaultAsync(driver => driver.Id == id);
+
+    }
+
 }
