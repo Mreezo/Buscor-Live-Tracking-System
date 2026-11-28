@@ -29,6 +29,8 @@ public static class DependencyInjection
 
         services.AddScoped<IDriverAssignmentRepository, DriverAssignmentRepository>();
 
+        services.AddScoped<IScheduleRepository, ScheduleRepository>();
+
 
         return services;
     }
