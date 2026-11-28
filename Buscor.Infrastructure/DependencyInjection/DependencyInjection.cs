@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Buscor.Application.Abstractions;
+using Buscor.Infrastructure.Repositories;
 
 
 namespace Buscor.Infrastructure.DependencyInjection;
@@ -25,6 +26,9 @@ public static class DependencyInjection
         services.AddScoped<ITripRepository, TripRepository>();
 
         services.AddScoped<IDriverRepository, DriverRepository>();
+
+        services.AddScoped<IDriverAssignmentRepository, DriverAssignmentRepository>();
+
 
         return services;
     }

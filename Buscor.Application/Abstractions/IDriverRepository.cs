@@ -9,3 +9,4 @@ public interface IDriverRepository
         Guid entraTenantId,
         Guid entraObjectId);
 }
+
