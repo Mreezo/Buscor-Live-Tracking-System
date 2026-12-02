@@ -1,8 +1,7 @@
-﻿
-using Buscor.Application.Abstractions;
+﻿using Buscor.Application.Abstractions;
 using Buscor.Domain.Entities;
 
-namespace Buscor.Application.Services;
+namespace Buscor.Application.Features.DriverAssignments.Commands;
 
 public class AssignDriverService
 {
