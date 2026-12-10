@@ -6,6 +6,7 @@ using Buscor.Application.Features.Drivers.Queries;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Buscor.Application.Features.DriverAssignments.Commands;
 using Microsoft.Identity.Web;
+using Buscor.Application.Features.DriverAssignments.Queries;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,7 +17,7 @@ builder.Services.AddScoped<StartTripService>();
 builder.Services.AddScoped<GetTripService>();
 builder.Services.AddScoped<GetAuthenticatedDriverService>();
 builder.Services.AddScoped<AssignDriverService>();
-
+builder.Services.AddScoped<GetDriverSchedulesService>();
 
 // Add services to the container.
 
