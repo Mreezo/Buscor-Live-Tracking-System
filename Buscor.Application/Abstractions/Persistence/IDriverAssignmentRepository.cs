@@ -1,5 +1,5 @@
-﻿
-using Buscor.Domain.Entities;
+﻿using Buscor.Domain.Entities;
+using Buscor.Application.DTOs;
 
 namespace Buscor.Application.Abstractions;
 
@@ -15,6 +15,9 @@ public interface IDriverAssignmentRepository
 
     Task<bool> ExistsActiveAssignmentAsync(
         Guid driverId, Guid scheduleId);
+
+    Task<IReadOnlyList<DriverScheduleDto>> GetAssignedSchedulesAsync(
+        Guid driverId);
 
     Task AddAsync(DriverAssignment assignment);
 

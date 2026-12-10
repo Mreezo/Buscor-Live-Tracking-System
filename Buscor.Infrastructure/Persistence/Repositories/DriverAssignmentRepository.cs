@@ -3,6 +3,7 @@ using Buscor.Application.Abstractions;
 using Buscor.Domain.Entities;
 using Buscor.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Buscor.Application.DTOs;
 
 namespace Buscor.Infrastructure.Repositories;
 
@@ -60,5 +61,38 @@ public class DriverAssignmentRepository
         _context.DriverAssignments.Update(assignment);
 
         await _context.SaveChangesAsync();
+    }
+
+    public async Task<IReadOnlyList<DriverScheduleDto>>
+    GetAssignedSchedulesAsync(Guid driverId)
+    {
+        return await (
+            from assignment in _context.DriverAssignments
+
+            join schedule in _context.Schedules
+                on assignment.ScheduleId equals schedule.Id
+
+            join route in _context.Routes
+                on schedule.RouteId equals route.Id
+
+            where assignment.DriverId == driverId
+                && assignment.IsActive
+                && schedule.IsActive
+                && route.IsActive
+
+            orderby schedule.DayOfWeek, schedule.DepartureTime
+
+            select new DriverScheduleDto
+            {
+                AssignmentId = assignment.Id,
+                ScheduleId = schedule.Id,
+                RouteId = route.Id,
+                RouteCode = route.RouteCode,
+                RouteName = route.RouteName,
+                DepartureTime = schedule.DepartureTime,
+                DayOfWeek = schedule.DayOfWeek,
+                IsActive = true
+            }
+        ).ToListAsync();
     }
 }
