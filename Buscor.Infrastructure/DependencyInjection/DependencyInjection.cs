@@ -31,6 +31,7 @@ public static class DependencyInjection
 
         services.AddScoped<IScheduleRepository, ScheduleRepository>();
 
+        services.AddScoped<IBusRepository, BusRepository>();
 
         return services;
     }
