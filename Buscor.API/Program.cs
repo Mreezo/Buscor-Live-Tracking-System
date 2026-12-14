@@ -18,6 +18,7 @@ builder.Services.AddScoped<GetTripService>();
 builder.Services.AddScoped<GetAuthenticatedDriverService>();
 builder.Services.AddScoped<AssignDriverService>();
 builder.Services.AddScoped<GetDriverSchedulesService>();
+builder.Services.AddScoped<CreateTripService>();
 
 // Add services to the container.
 
