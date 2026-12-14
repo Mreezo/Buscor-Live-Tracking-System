@@ -1,6 +1,7 @@
 ﻿
 using Buscor.Application.Abstractions.Persistence;
 using Buscor.Domain.Entities;
+using Buscor.Domain.Enums;
 using Buscor.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -40,5 +41,16 @@ public class TripRepository : ITripRepository
         await _context.SaveChangesAsync(cancellationToken);
     }
 
-   
+
+    public async Task<bool> ExistsAsync(
+    Guid scheduleId,
+    DateOnly tripDate,
+    CancellationToken cancellationToken = default)
+    {
+        return await _context.Trips.AnyAsync(
+            trip => trip.ScheduleId == scheduleId
+                && trip.TripDate == tripDate
+                && trip.Status != TripStatus.Cancelled,
+            cancellationToken);
+    }
 }

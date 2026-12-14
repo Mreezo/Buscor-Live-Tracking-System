@@ -13,6 +13,8 @@ public interface IDriverAssignmentRepository
     Task<IReadOnlyList<DriverAssignment>> GetByScheduleIdAsync(
         Guid scheduleId);
 
+    Task<bool> HasActiveAssignmentAsync(Guid scheduleId);
+
     Task<bool> ExistsActiveAssignmentAsync(
         Guid driverId, Guid scheduleId);
 

@@ -15,5 +15,9 @@ namespace Buscor.Application.Abstractions.Persistence
             Trip trip,
             CancellationToken cancellationToken = default);
 
+        Task<bool> ExistsAsync(
+            Guid scheduleId,
+            DateOnly tripDate,
+            CancellationToken cancellationToken = default);
     }
 }
