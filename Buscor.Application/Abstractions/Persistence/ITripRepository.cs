@@ -10,5 +10,10 @@ namespace Buscor.Application.Abstractions.Persistence
 
         Task SaveChangesAsync(
             CancellationToken cancellationToken = default);
+
+        Task AddAsync(
+            Trip trip,
+            CancellationToken cancellationToken = default);
+
     }
 }

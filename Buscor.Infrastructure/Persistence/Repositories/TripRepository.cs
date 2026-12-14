@@ -25,9 +25,20 @@ public class TripRepository : ITripRepository
                 cancellationToken);
     }
 
+    public async Task AddAsync(
+   Trip trip,
+   CancellationToken cancellationToken = default)
+    {
+        await _context.Trips.AddAsync(
+            trip,
+            cancellationToken);
+    }
+
     public async Task SaveChangesAsync(
         CancellationToken cancellationToken = default)
     {
         await _context.SaveChangesAsync(cancellationToken);
     }
+
+   
 }
