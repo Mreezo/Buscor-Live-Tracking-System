@@ -104,8 +104,21 @@ public class CreateTripService
         if (tripExists)
             throw new InvalidOperationException(
                 "A trip already exists for this schedule and date.");
+        // Create the trip
+        var trip = new Trip(
+            schedule.Id,
+            schedule.RouteId,
+            driver.Id,
+            bus.Id,
+            request.TripDate);
 
-        // Temporary until trip creation is implemented
-        throw new NotImplementedException();
+        // Add the trip to the repository
+        await _tripRepository.AddAsync(trip);
+
+        // Save the trip to the database
+        await _tripRepository.SaveChangesAsync();
+
+        // Return the newly created trip ID
+        return trip.Id;
     }
 }
