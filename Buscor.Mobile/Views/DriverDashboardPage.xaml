@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+   x:Class="Buscor.Mobile.Views.DriverDashboardPage"
+    BackgroundColor="#FFFFFF"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+
+            <VerticalStackLayout Padding="20,25"
+                                 Spacing="20">
+
+                <!-- Top Navigation -->
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <Label Text="☰"
+                           FontSize="26"
+                           TextColor="#20252C"/>
+
+                    <Label Grid.Column="1"
+                           Text="🔔"
+                           FontSize="24"/>
+
+                </Grid>
+
+                <!-- Driver Profile -->
+
+                <Grid ColumnDefinitions="55,*"
+                      ColumnSpacing="12">
+
+                    <Border BackgroundColor="#FFF2C0"
+                            StrokeThickness="0"
+                            HeightRequest="55"
+                            WidthRequest="55"
+                            StrokeShape="RoundRectangle 28">
+
+                        <Label Text="TN"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#20252C"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         Spacing="4">
+
+                        <Label Text="Good morning, Thabo"
+                               FontSize="21"
+                               FontAttributes="Bold"
+                               TextColor="#20252C"/>
+
+                        <Label Text="Driver · BUS001"
+                               FontSize="13"
+                               TextColor="#777777"/>
+
+                    </VerticalStackLayout>
+
+                </Grid>
+
+                <!-- Today's Overview -->
+
+                <Label Text="Today's Overview"
+                       FontSize="19"
+                       FontAttributes="Bold"
+                       TextColor="#20252C"/>
+
+                <Grid ColumnDefinitions="*,*,*"
+                      ColumnSpacing="10">
+
+                    <Border BackgroundColor="#FFF4D2"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 15"
+                            Padding="12">
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label Text="3"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="#20252C"
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="Assigned"
+                                   FontSize="12"
+                                   TextColor="#555555"
+                                   HorizontalOptions="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <Border Grid.Column="1"
+                            BackgroundColor="#E5F5E9"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 15"
+                            Padding="12">
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label Text="1"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="#20252C"
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="Completed"
+                                   FontSize="12"
+                                   TextColor="#555555"
+                                   HorizontalOptions="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            BackgroundColor="#E9EFFB"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 15"
+                            Padding="12">
+
+                        <VerticalStackLayout Spacing="5">
+
+                            <Label Text="2"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="#20252C"
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="Upcoming"
+                                   FontSize="12"
+                                   TextColor="#555555"
+                                   HorizontalOptions="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </Grid>
+
+                <!-- Next Scheduled Trip -->
+
+                <Border BackgroundColor="#20252C"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 22"
+                        Padding="20">
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <Label Text="NEXT SCHEDULED TRIP"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#E0B40C"/>
+
+                        <Label Text="Nelspruit → White River"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+
+                        <Grid ColumnDefinitions="*,*">
+
+                            <VerticalStackLayout Spacing="5">
+
+                                <Label Text="Route"
+                                       TextColor="#AAAAAA"
+                                       FontSize="12"/>
+
+                                <Label Text="NR-01"
+                                       TextColor="White"
+                                       FontAttributes="Bold"
+                                       FontSize="17"/>
+
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="5">
+
+                                <Label Text="Bus"
+                                       TextColor="#AAAAAA"
+                                       FontSize="12"/>
+
+                                <Label Text="BUS-104"
+                                       TextColor="White"
+                                       FontAttributes="Bold"
+                                       FontSize="17"/>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 Color="#454950"/>
+
+                        <Label Text="Departure"
+                               TextColor="#AAAAAA"
+                               FontSize="12"/>
+
+                        <Label Text="11:00 AM"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="White"/>
+
+                        <Button Text="→   Start Trip"
+                                BackgroundColor="#E0B40C"
+                                TextColor="#20252C"
+                                FontAttributes="Bold"
+                                CornerRadius="25"
+                                HeightRequest="52"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- Today's Trips -->
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <Label Text="Today's Trips"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#20252C"/>
+
+                    <Label Grid.Column="1"
+                           Text="View All"
+                           TextColor="#947500"
+                           VerticalOptions="Center"/>
+
+                </Grid>
+
+                <!-- Completed Trip -->
+
+                <Border Stroke="#EEEEEE"
+                        StrokeShape="RoundRectangle 15"
+                        Padding="12">
+
+                    <Grid ColumnDefinitions="40,*,Auto"
+                          ColumnSpacing="10">
+
+                        <Label Text="🚌"
+                               FontSize="25"
+                               VerticalOptions="Center"/>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="5">
+
+                            <Label Text="Nelspruit → Kabokweni"
+                                   FontAttributes="Bold"
+                                   FontSize="13"
+                                   TextColor="#20252C"/>
+
+                            <Label Text="BUS-102 · 08:00 AM"
+                                   FontSize="12"
+                                   TextColor="#777777"/>
+
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="2"
+                               Text="Completed"
+                               FontSize="11"
+                               TextColor="#16A34A"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+                <!-- Upcoming Trip -->
+
+                <Border Stroke="#EEEEEE"
+                        StrokeShape="RoundRectangle 15"
+                        Padding="12">
+
+                    <Grid ColumnDefinitions="40,*,Auto"
+                          ColumnSpacing="10">
+
+                        <Label Text="🚌"
+                               FontSize="25"
+                               VerticalOptions="Center"/>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="5">
+
+                            <Label Text="Nelspruit → White River"
+                                   FontAttributes="Bold"
+                                   FontSize="13"
+                                   TextColor="#20252C"/>
+
+                            <Label Text="BUS-104 · 11:00 AM"
+                                   FontSize="12"
+                                   TextColor="#777777"/>
+
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="2"
+                               Text="Upcoming"
+                               FontSize="11"
+                               TextColor="#777777"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+                <!-- Afternoon Trip -->
+
+                <Border Stroke="#EEEEEE"
+                        StrokeShape="RoundRectangle 15"
+                        Padding="12">
+
+                    <Grid ColumnDefinitions="40,*,Auto"
+                          ColumnSpacing="10">
+
+                        <Label Text="🚌"
+                               FontSize="25"
+                               VerticalOptions="Center"/>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="5">
+
+                            <Label Text="Nelspruit → Hazyview"
+                                   FontAttributes="Bold"
+                                   FontSize="13"
+                                   TextColor="#20252C"/>
+
+                            <Label Text="BUS-201 · 02:00 PM"
+                                   FontSize="12"
+                                   TextColor="#777777"/>
+
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="2"
+                               Text="Upcoming"
+                               FontSize="11"
+                               TextColor="#777777"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <!-- Bottom Navigation -->
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*,*,*"
+              BackgroundColor="#F8F8F8"
+              Padding="10,15">
+
+            <Label Text="Home"
+                   FontAttributes="Bold"
+                   TextColor="#947500"
+                   HorizontalOptions="Center"/>
+
+            <Label Grid.Column="1"
+                   Text="Route"
+                   TextColor="#777777"
+                   HorizontalOptions="Center"/>
+
+            <Label Grid.Column="2"
+                   Text="Reports"
+                   TextColor="#777777"
+                   HorizontalOptions="Center"/>
+
+            <Label Grid.Column="3"
+                   Text="More"
+                   TextColor="#777777"
+                   HorizontalOptions="Center"/>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

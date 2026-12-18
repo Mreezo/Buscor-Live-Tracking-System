@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Buscor.Mobile.Views;
 
 namespace Buscor.Mobile
 {
@@ -9,9 +9,15 @@ namespace Buscor.Mobile
             InitializeComponent();
         }
 
-        protected override Window CreateWindow(IActivationState? activationState)
+        protected override Window CreateWindow(
+            IActivationState? activationState)
         {
+#if DEBUG
+            return new Window(
+                new NavigationPage(new DriverDashboardPage()));
+#else
             return new Window(new AppShell());
+#endif
         }
     }
 }
