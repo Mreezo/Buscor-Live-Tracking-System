@@ -10,14 +10,9 @@ namespace Buscor.Mobile
         }
 
         protected override Window CreateWindow(
-            IActivationState? activationState)
+         IActivationState? activationState)
         {
-#if DEBUG
-            return new Window(
-                new NavigationPage(new DriverDashboardPage()));
-#else
             return new Window(new AppShell());
-#endif
         }
     }
 }
