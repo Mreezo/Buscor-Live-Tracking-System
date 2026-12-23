@@ -213,7 +213,8 @@
                                 TextColor="#20252C"
                                 FontAttributes="Bold"
                                 CornerRadius="25"
-                                HeightRequest="52"/>
+                                HeightRequest="52"
+                                Clicked="OnStartTripClicked"/>  
 
                     </VerticalStackLayout>
 
